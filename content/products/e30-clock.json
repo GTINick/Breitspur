@@ -8,7 +8,7 @@
   "room": "#2E2C29",
   "tileRoom": "#6F675B",
   "tagline": "The factory look, with a lot more to say.",
-  "lede": "Same six buttons.  Same red glow at night.  All new inside.  It drops your E30 dash right back to the day it left the showroom, then keeps an eye on your battery, your timing belt and every drive.",
+  "lede": "Same six buttons.  Same orange glow at night.  All new inside.  It drops your E30 dash right back to the day it left the showroom, then keeps an eye on your battery, your timing belt and every drive.",
   "availability": "interest",
   "price": "$179",
   "buyUrl": "",
@@ -17,7 +17,7 @@
     "small": "/assets/img/products/e30-clock/tile-1000.webp",
     "width": 1120,
     "height": 1400,
-    "alt": "The Breitspur E30 Clock from the front, showing 3.25 PM in red segments above its six buttons"
+    "alt": "The Breitspur E30 Clock from the front, showing 3.25 PM in orange segments above its six buttons"
   },
   "gallery": [
     {
@@ -25,21 +25,21 @@
       "small": "/assets/img/products/e30-clock/hero-1000.webp",
       "width": 1800,
       "height": 1440,
-      "alt": "The Breitspur E30 Clock standing at an angle, its display reading 3.25 PM in the original red segments"
+      "alt": "The Breitspur E30 Clock standing at an angle, its display reading 3.25 PM in the original orange segments"
     },
     {
       "image": "/assets/img/products/e30-clock/macro.webp",
       "small": "/assets/img/products/e30-clock/macro-1000.webp",
       "width": 1600,
       "height": 1200,
-      "alt": "Close up of the red segment display, the textured faceplate and the buttons"
+      "alt": "Close up of the orange segment display, the textured faceplate and the buttons"
     },
     {
       "image": "/assets/img/products/e30-clock/night.webp",
       "small": "/assets/img/products/e30-clock/night-1000.webp",
       "width": 1600,
       "height": 1200,
-      "alt": "The E30 Clock at night, with its button legends glowing red"
+      "alt": "The E30 Clock at night, with its button legends glowing orange"
     },
     {
       "image": "/assets/img/products/e30-clock/side.webp",
@@ -103,7 +103,7 @@
       {
         "key": "time",
         "name": "Time",
-        "body": "The original red segments, just as you remember them.",
+        "body": "The original orange segments, just as you remember them.",
         "press": "HOUR"
       },
       {
@@ -179,7 +179,7 @@
       "items": [
         {
           "title": "It looks right",
-          "body": "The same face, the same legends and the same red segments, drawn from the original.  From the driver's seat it simply looks like a perfect E30."
+          "body": "The same face, the same legends and the same orange segments, drawn from the original.  From the driver's seat it simply looks like a perfect E30."
         },
         {
           "title": "It is brand new",
@@ -195,7 +195,7 @@
     "screensLead": "Nine readouts on six buttons.  Five of them are new to the E30.",
     "looks": {
       "title": "One clock, two looks.",
-      "body": "It wakes up in the original red segments.  Hold DATE and it turns modern, with the date and temperature beside the time in amber, white, red or green.  Hold it again to go back."
+      "body": "It wakes up in the original orange segments.  Hold DATE and it turns modern, with the date and temperature beside the time in amber, white, red or green.  Hold it again to go back."
     },
     "faq": [
       {
@@ -221,20 +221,20 @@
     "small": "/assets/img/products/e30-clock/front-1000.webp",
     "width": 1230,
     "height": 1230,
-    "alt": "The Breitspur E30 Clock seen straight on, showing 3.25 PM in red segments above its six buttons"
+    "alt": "The Breitspur E30 Clock seen straight on, showing 3.25 PM in orange segments above its six buttons"
   },
   "angled": {
     "image": "/assets/img/products/e30-clock/hero.webp",
     "small": "/assets/img/products/e30-clock/hero-1000.webp",
     "width": 1800,
     "height": 1440,
-    "alt": "The Breitspur E30 Clock standing at an angle, its display reading 3.25 PM in the original red segments"
+    "alt": "The Breitspur E30 Clock standing at an angle, its display reading 3.25 PM in the original orange segments"
   },
   "pair": {
     "image": "/assets/img/products/e30-clock/pair.webp",
     "small": "/assets/img/products/e30-clock/pair-1000.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Two E30 Clocks side by side, one showing the original red segment display and one showing the modern amber display"
+    "alt": "Two E30 Clocks side by side, one showing the original orange segment display and one showing the modern amber display"
   }
 }
