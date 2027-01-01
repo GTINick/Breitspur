@@ -7,8 +7,8 @@
   "category": "restoration",
   "room": "#2E2C29",
   "tileRoom": "#6F675B",
-  "tagline": "The factory look, with a lot more to say.",
-  "lede": "Same six buttons.  Same orange glow at night.  All new inside.  It drops your E30 dash right back to the day it left the showroom, then keeps an eye on your battery, your timing belt and every drive.",
+  "tagline": "Everything the factory clock did, and more.",
+  "lede": "A new clock for your E30 that does everything the original did, then tells you more about your car.  It looks factory in the dash, right down to the orange glow.",
   "availability": "interest",
   "price": "$179",
   "buyUrl": "",
@@ -66,63 +66,71 @@
     ],
     "functions": [
       {
+        "key": "time",
+        "name": "Time",
+        "body": "Shown in the original orange segments.",
+        "press": "HOUR"
+      },
+      {
+        "key": "date",
+        "name": "Date",
+        "body": "Press DATE to see the day and month.",
+        "press": "DATE"
+      },
+      {
+        "key": "temp",
+        "name": "Outside temperature",
+        "body": "Read from the factory sensor, in Fahrenheit or Celsius.",
+        "press": "TEMP"
+      },
+      {
+        "key": "ice",
+        "name": "Ice warning",
+        "body": "The temperature flashes when it gets cold enough for ice on the road.",
+        "press": "Automatic"
+      },
+      {
         "key": "battery",
-        "name": "Battery",
-        "body": "Live voltage, and a warning if charging stops while you drive.",
+        "name": "Battery voltage",
+        "body": "See that your battery is healthy and charging.  If charging stops while you drive, the clock warns you.",
         "press": "TEMP, twice",
         "new": true
       },
       {
         "key": "belt",
-        "name": "Timing belt",
-        "body": "Set the date your belt is due and it counts down the months.",
+        "name": "Timing belt reminder",
+        "body": "Enter the date your next belt is due and the clock counts down the months for you.",
         "press": "DATE, three times",
         "new": true
       },
       {
         "key": "drive",
-        "name": "This drive",
-        "body": "How long since you turned the key.",
+        "name": "Drive timer",
+        "body": "Starts when you turn the key, so you always know how long you have been behind the wheel.",
         "press": "HOUR, twice",
         "new": true
       },
       {
         "key": "parked",
         "name": "Days parked",
-        "body": "How long the car sat before today.",
+        "body": "Shows how long the car has been sitting, so you know when it is due for a drive.",
         "press": "DATE, twice",
         "new": true
       },
       {
         "key": "trip",
-        "name": "Trip timer",
-        "body": "Your own stopwatch for a favorite road.",
+        "name": "Stopwatch",
+        "body": "Press MEMO to time your favorite road.",
         "press": "MEMO",
         "new": true
       },
       {
-        "key": "time",
-        "name": "Time",
-        "body": "The original orange segments, just as you remember them.",
-        "press": "HOUR"
-      },
-      {
-        "key": "temp",
-        "name": "Outside temperature",
-        "body": "From the factory sensor, in Fahrenheit or Celsius.",
-        "press": "TEMP"
-      },
-      {
-        "key": "ice",
-        "name": "Ice warning",
-        "body": "Flashes at 37 degrees Fahrenheit, when the road starts to matter.",
-        "press": "Automatic"
-      },
-      {
-        "key": "date",
-        "name": "Date",
-        "body": "Day and month, one press away.",
-        "press": "DATE"
+        "key": "modern",
+        "image": "modern-time.webp",
+        "name": "Modern display",
+        "body": "Hold DATE to see the time, date and temperature together on a clean modern screen.",
+        "press": "DATE, hold",
+        "new": true
       }
     ]
   },
@@ -158,7 +166,7 @@
     },
     {
       "label": "Hourly chime",
-      "value": "Two beeps before the hour, when you want it"
+      "value": "On MEMO, when you turn it on in setup"
     },
     {
       "label": "Clock",
@@ -175,29 +183,35 @@
       "You hear the ship date first"
     ],
     "why": {
-      "title": "Why this is the one to put in your dash.",
+      "title": "Made for a car you love.",
       "items": [
         {
-          "title": "It looks right",
-          "body": "The same face, the same legends and the same orange segments, drawn from the original.  From the driver's seat it simply looks like a perfect E30."
+          "title": "It belongs in the dash",
+          "body": "We drew the face, the lettering and the orange glow from the original, and gave the plastic the same quiet texture.  From the driver's seat, it looks like it has always been there."
         },
         {
-          "title": "It is brand new",
-          "body": "Forty years of sun fades displays and burns out bulbs.  This one starts fresh, with a crisp display that adjusts itself to the light in the cabin."
+          "title": "You can read it again",
+          "body": "Old E30 displays fade and their bulbs go dark.  This one is bright and clear in the sun, and it dims itself at night to suit the cabin."
         },
         {
-          "title": "It knows more",
-          "body": "Battery voltage, belt countdown, drive time and more, all on the six buttons you already know."
+          "title": "It looks out for the car",
+          "body": "A charging problem or an overdue timing belt can ruin a good drive.  Now the clock you glance at every day will tell you early."
         }
       ]
     },
-    "screensTitle": "Everything it tells you.",
-    "screensLead": "Nine readouts on six buttons.  Five of them are new to the E30.",
     "looks": {
-      "title": "One clock, two looks.",
-      "body": "It wakes up in the original orange segments.  Hold DATE and it turns modern, with the date and temperature beside the time in amber, white, red or green.  Hold it again to go back."
+      "title": "Choose the look you like.",
+      "body": "The clock arrives with the original display.  If you prefer something modern, hold DATE and the screen changes, with your choice of amber, white, red or green.  Hold it again to go back to the original."
     },
     "faq": [
+      {
+        "q": "Does it do everything my original does?",
+        "a": "Yes.  Time, date, outside temperature, the ice warning and the hourly chime are all part of the design, on the same buttons."
+      },
+      {
+        "q": "How do I see the new functions?",
+        "a": "Keep pressing the buttons you already know.  HOUR moves on to your drive time, DATE moves on to days parked and the timing belt, and TEMP moves on to battery voltage.  MEMO runs the stopwatch."
+      },
       {
         "q": "Do I pay anything now?",
         "a": "Reserving is free.  When your clock is ready we email you to confirm, and you pay the $179 then, plus shipping.  You can change your mind any time before that."
@@ -212,9 +226,27 @@
       },
       {
         "q": "Can I keep my original?",
-        "a": "Yes, and you should.  The swap is designed to leave your car and your original clock just as they were."
+        "a": "Please do.  The swap is designed to leave your car unchanged, so your original can go back in whenever you like."
       }
-    ]
+    ],
+    "compare": [
+      {
+        "label": "What you had",
+        "value": "Time, date, outside temperature, ice warning and hourly chime"
+      },
+      {
+        "label": "What we added",
+        "value": "Battery voltage, timing belt reminder, drive timer, days parked, stopwatch and a modern display"
+      }
+    ],
+    "kept": {
+      "title": "Everything your original clock did.",
+      "lead": "The buttons work the way you remember.  The hourly chime on MEMO is here too, ready to switch on in setup."
+    },
+    "added": {
+      "title": "And what we added.",
+      "lead": "Each new function sits behind a button you already use.  Press it again to see more."
+    }
   },
   "front": {
     "image": "/assets/img/products/e30-clock/front.webp",

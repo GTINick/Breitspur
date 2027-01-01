@@ -416,21 +416,24 @@ const reservePage = (p, room) => {
     <h1 class="buy-name" id="product-name">${esc(p.name)}</h1>
     <p class="buy-price">${esc(p.price)}</p>
     <p class="buy-blurb">${esc(p.lede)}</p>
+    <dl class="buy-compare">${r.compare.map((c) => `<div><dt>${esc(c.label)}</dt><dd>${esc(c.value)}</dd></div>`).join("")}</dl>
     ${reserveForm(p, "top")}
     <ul class="buy-reassure">${r.reassure.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
   </div>
 </section>
 
+<section class="readouts" style="--room: ${esc(room)}" aria-label="What the clock does">
+  ${[["kept", false], ["added", true]].map(([k, isNew]) => `<div class="readouts-group readouts-${k}">
+  <div class="readouts-head"><h2 class="serif-xl">${esc(r[k].title)}</h2><p class="body-lg muted">${esc(r[k].lead)}</p></div>
+  <ul>${d.functions.filter((f) => !!f.new === isNew).map((f) => `<li>
+    <img src="${d.path}${f.image || `orig-${f.key}.webp`}" width="795" height="265" alt="The clock showing ${esc(f.name.toLowerCase())}" loading="lazy" decoding="async">
+    <h3>${esc(f.name)}</h3><p>${esc(f.body)}</p></li>`).join("")}</ul>
+  </div>`).join("")}
+</section>
+
 <section class="paper why" aria-labelledby="why">
   <h2 class="serif-lead" id="why">${esc(r.why.title)}</h2>
   <ul>${r.why.items.map((i) => `<li><h3>${esc(i.title)}</h3><p>${esc(i.body)}</p></li>`).join("")}</ul>
-</section>
-
-<section class="readouts" style="--room: ${esc(room)}" aria-labelledby="readouts">
-  <div class="readouts-head"><h2 class="serif-xl" id="readouts">${esc(r.screensTitle)}</h2><p class="body-lg muted">${esc(r.screensLead)}</p></div>
-  <ul>${d.functions.map((f) => `<li>
-    <img src="${d.path}orig-${f.key}.webp" width="795" height="265" alt="The clock showing ${esc(f.name.toLowerCase())}" loading="lazy" decoding="async">
-    <h3>${esc(f.name)}${f.new ? '<span class="fn-new">New</span>' : ""}</h3><p>${esc(f.body)}</p></li>`).join("")}</ul>
 </section>
 
 <section class="looks" aria-labelledby="looks">
@@ -1004,7 +1007,7 @@ ${(() => {
   <div>
     <h1 class="serif-xl">One is yours.</h1>
     <p class="body-lg muted">Your reservation is in.  We will email you the ship date first, and you pay when yours is ready.</p>
-    <p class="body-lg muted">Have ten seconds?  Your answers decide how many we build.</p>
+    <p class="body-lg muted">If you have a moment, tell us about your car.  It helps us decide how many to build.</p>
   </div>
   <form class="inquiry" name="reservation-details" method="POST" action="/shop/thanks/" data-netlify="true" netlify-honeypot="company">
     <input type="hidden" name="form-name" value="reservation-details">
