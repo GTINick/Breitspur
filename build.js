@@ -396,7 +396,7 @@ const reserveForm = (p, id) => `<form class="reserve-form" name="reservation" me
   <input type="hidden" name="product" value="${esc(p.name)}">
   <input type="hidden" name="price-shown" value="${esc(p.price)}">
   <input type="hidden" name="placement" value="${esc(id)}">
-  <input type="hidden" name="look-viewed" value="original" data-look-field>
+  <input type="hidden" name="look-viewed" value="not switched" data-look-field>
   <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
   <label class="sr" for="${id}-email">Email</label>
   <div class="reserve-row"><input id="${id}-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required><button class="btn btn-solid" type="submit">${esc(p.reserve.button)}</button></div>
@@ -407,9 +407,10 @@ const reservePage = (p, room) => {
   return `<section class="room room-first buy" style="--room: ${esc(room)}" aria-labelledby="product-name" data-buy>
   <div class="buy-art">
     <div class="buy-photo">${pic(p.front, "(min-width: 860px) 46vw, 80vw", true)}
-      <img class="buy-screen" src="${d.path}orig-time.webp" alt="" data-screen data-orig="${d.path}orig-time.webp" data-modern="${d.path}modern-time.webp" style="left: ${x}%; top: ${y}%; width: ${w}%; height: ${h}%">
+      <img class="buy-screen" src="${d.path}modern-time.webp" alt="" data-screen style="left: ${x}%; top: ${y}%; width: ${w}%; height: ${h}%">
+      <button class="buy-date" type="button" tabindex="-1" aria-hidden="true" data-look style="${d.dateButton}"></button>
     </div>
-    <fieldset class="buy-look"><legend class="sr">Display look</legend><div class="segments"><label class="segment"><input type="radio" name="look" value="orig" checked><span>Original</span></label><label class="segment"><input type="radio" name="look" value="modern"><span>Modern</span></label></div></fieldset>
+    <p class="buy-look">${esc(r.both)}  <button type="button" data-look data-look-label="${esc(r.bothBack)}">${esc(r.bothShow)}</button></p>
   </div>
   <div class="buy-text">
     <p class="product-code"><a href="/shop/${cat.slug}/">${esc(cat.title.toUpperCase())}</a>${badge(p, "badge-inline")}</p>
@@ -1014,6 +1015,7 @@ ${(() => {
     <input type="hidden" name="email" value="" data-reserved-email>
     <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
     <fieldset class="field-wide checks"><legend>Your clock today</legend>${["Works fine", "Faded or dim", "Dead", "Missing"].map((t) => `<label class="check"><input type="radio" name="clock-today" value="${t}"> ${t}</label>`).join("")}</fieldset>
+    <fieldset class="field-wide checks"><legend>Your clock has both displays.  Which will you use most?</legend>${["Original", "Modern", "A bit of both"].map((t) => `<label class="check"><input type="radio" name="display-preference" value="${t}"> ${t}</label>`).join("")}</fieldset>
     <fieldset class="field-wide checks"><legend>How many would you like?</legend>${["1", "2", "3 or more"].map((t, i) => `<label class="check"><input type="radio" name="quantity" value="${t}"${i ? "" : " checked"}> ${t}</label>`).join("")}</fieldset>
     <div class="field field-wide"><label for="rd-car">Your E30</label><input id="rd-car" name="car" type="text" placeholder="1989 325i"></div>
     <p class="field-wide"><button class="btn btn-solid" type="submit">Send</button></p>

@@ -9,14 +9,18 @@
 
   var screen = document.querySelector("[data-screen]");
   if (!screen) return;
-  // Full links come from the page, where the build adds a version, so a new render is never hidden by the cache.
-  new Image().src = screen.getAttribute("data-modern");
-  document.querySelectorAll('input[name="look"]').forEach(function (r) {
-    r.addEventListener("change", function () {
-      screen.src = screen.getAttribute("data-" + r.value);
-      document.querySelectorAll("[data-look-field]").forEach(function (f) { f.value = r.value === "orig" ? "original" : "modern"; });
+  // Both displays live in one clock, so the hero shows the change by itself once, then leaves it to the visitor.
+  var label = document.querySelector("[data-look-label]"), texts = [label.textContent, label.getAttribute("data-look-label")], timers = [];
+  var show = function (modern) { screen.classList.toggle("is-on", modern); label.textContent = texts[modern ? 1 : 0]; };
+  document.querySelectorAll("[data-look]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      timers.forEach(clearTimeout);
+      var modern = !screen.classList.contains("is-on");
+      show(modern);
+      document.querySelectorAll("[data-look-field]").forEach(function (f) { f.value = modern ? "modern" : "original"; });
     });
   });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timers = [setTimeout(show, 2200, true), setTimeout(show, 6200, false)];
 
   var bar = document.querySelector("[data-bar]"), forms = document.querySelectorAll("[data-reserve]");
   if (bar && "IntersectionObserver" in window) {

@@ -128,11 +128,12 @@
         "key": "modern",
         "image": "modern-time.webp",
         "name": "Modern display",
-        "body": "Hold DATE to see the time, date and temperature together, in the same orange as the rest of your dash.",
+        "body": "Built into every clock.  Hold DATE to see the time, date and temperature together, and hold it again to go back.",
         "press": "DATE, hold",
         "new": true
       }
-    ]
+    ],
+    "dateButton": "left: 59.5%; top: 59%; width: 19%; height: 9.5%"
   },
   "story": [],
   "specs": [
@@ -150,7 +151,7 @@
     },
     {
       "label": "Display",
-      "value": "Original or modern, switchable any time"
+      "value": "Original and modern, both built in"
     },
     {
       "label": "Lighting",
@@ -200,8 +201,8 @@
       ]
     },
     "looks": {
-      "title": "Choose the look you like.",
-      "body": "The clock arrives with the original display.  If you prefer something more modern, hold DATE and the layout changes while the orange glow stays the same.  Hold it again to go back to the original."
+      "title": "Both looks are built in.",
+      "body": "Every clock comes with the original display and a modern one.  Hold DATE to switch between them whenever you like, from the driver's seat.  The orange glow stays the same."
     },
     "faq": [
       {
@@ -236,7 +237,7 @@
       },
       {
         "label": "What we added",
-        "value": "Battery voltage, timing belt reminder, drive timer, days parked, stopwatch and a modern display"
+        "value": "Battery voltage, timing belt reminder, drive timer, days parked, stopwatch and a modern display you can switch to"
       }
     ],
     "kept": {
@@ -246,7 +247,10 @@
     "added": {
       "title": "And what we added.",
       "lead": "The new functions live on the same buttons.  Press HOUR, DATE or TEMP again to see more."
-    }
+    },
+    "both": "Every clock has both displays built in.",
+    "bothShow": "Switch to modern",
+    "bothBack": "Switch to original"
   },
   "front": {
     "image": "/assets/img/products/e30-clock/front.webp",
