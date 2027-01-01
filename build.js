@@ -102,7 +102,7 @@ for (const p of products) {
         }
     }
   }
-  for (const g of [p.image, p.heroImage, p.display && p.display.base, ...(p.gallery || [])].filter(Boolean)) {
+  for (const g of [p.image, p.front, p.angled, p.pair, ...(p.gallery || [])].filter(Boolean)) {
     if (!g.alt) errors.push(`${p._file}: every image needs alt text`);
     if (!fs.existsSync(path.join(ROOT, g.image))) errors.push(`${p._file}: missing file ${g.image}`);
   }
@@ -303,8 +303,8 @@ const productCard = (p) => `<article class="product-card">
 </article>`;
 
 // A restoration part, given the full width: one large photo, then the pitch.
-const partFeature = (p, { title = p.name, body = p.lede, cta = `See the ${p.name}`, id = `part-${p.slug}` } = {}) => `<section class="part-feature" aria-labelledby="${id}">
-  <a class="part-photo" href="${productHref(p)}" tabindex="-1" aria-hidden="true"><img src="${(p.gallery[0] || p.heroImage).small}" srcset="${(p.gallery[0] || p.heroImage).small} 1000w, ${(p.gallery[0] || p.heroImage).image} ${(p.gallery[0] || p.heroImage).width}w" sizes="90vw" width="${(p.gallery[0] || p.heroImage).width}" height="${(p.gallery[0] || p.heroImage).height}" alt="" loading="lazy" decoding="async"></a>
+const partFeature = (p, { title = p.name, body = p.lede, cta = `Reserve yours`, id = `part-${p.slug}` } = {}) => `<section class="part-feature" aria-labelledby="${id}">
+  <a class="part-photo" href="${productHref(p)}" tabindex="-1" aria-hidden="true"><img src="${(p.pair || p.gallery[0]).small}" srcset="${(p.pair || p.gallery[0]).small} 1000w, ${(p.pair || p.gallery[0]).image} ${(p.pair || p.gallery[0]).width}w" sizes="90vw" width="${(p.pair || p.gallery[0]).width}" height="${(p.pair || p.gallery[0]).height}" alt="" loading="lazy" decoding="async"></a>
   <div class="part-text">
     <div><p class="product-code">${esc(p.code)}${badge(p, "badge-inline")}</p><h2 class="serif-xl" id="${id}">${esc(title)}</h2></div>
     <div><p class="body-lg muted">${esc(body)}</p><p class="ask-links"><a class="btn btn-light" href="${productHref(p)}">${esc(cta)}</a>${p.price ? `<span class="product-price">${esc(p.price)}</span>` : ""}</p></div>
@@ -388,29 +388,70 @@ const wheelGallery = (p, room) => `<section class="wheel-gallery" style="--room:
   </div>
 </section>`;
 
-// A product with a screen: the front view, with the display swapped for whichever function is picked.
-// Each screen is its own crop of the same render, so it lands exactly in place.  assets/display.js does the swapping.
-const displaySection = (p) => {
-  const d = p.display;
-  if (!d) return "";
-  const [x, y, w, h] = d.crop;
-  const src = (look, key) => `${d.path}${look}-${key}.webp`;
-  return `<section class="display" data-display data-path="${esc(d.path)}" style="--room: ${esc(p.room)}" aria-labelledby="display">
-  <div class="display-stage"><div class="display-art">
-    <img src="${d.base.small}" srcset="${d.base.small} 1000w, ${d.base.image} ${d.base.width}w" sizes="(min-width: 860px) 46vw, 92vw" width="${d.base.width}" height="${d.base.height}" alt="${esc(d.base.alt)}" loading="lazy" decoding="async">
-    <img class="display-screen" src="${src("orig", "time")}" alt="" data-screen style="left: ${x}%; top: ${y}%; width: ${w}%; height: ${h}%">
-  </div></div>
-  <div class="display-text">
-    <h2 class="label" id="display">${esc(d.label)}</h2>
-    <p class="display-lead">${esc(d.lead)}</p>
-    <fieldset class="display-look"><legend class="sr">Display style</legend>
-      <div class="segments"><label class="segment"><input type="radio" name="look" value="orig" checked><span>Original</span></label><label class="segment"><input type="radio" name="look" value="modern"><span>Modern</span></label></div>
-      <div class="swatches display-colors" data-colors hidden>${d.colors.map((c, i) => `<label class="swatch" title="${esc(c.name)}"><input type="radio" name="screen-color" value="${esc(c.key)}"${i ? "" : " checked"}><span style="--swatch: ${esc(c.hex)}"></span><span class="sr">${esc(c.name)}</span></label>`).join("")}</div>
-    </fieldset>
-    <ul class="display-list">${d.functions.map((f, i) => `<li><button type="button" data-fn="${esc(f.key)}" aria-pressed="${i ? "false" : "true"}"><span class="fn-name">${esc(f.name)}${f.new ? '<span class="fn-new">New</span>' : ""}</span><span class="fn-press">${esc(f.press)}</span><span class="fn-body">${esc(f.body)}</span></button></li>`).join("")}</ul>
-    <p class="sr" aria-live="polite" data-say></p>
+// Reserve page: for a product sold on one screen.  Front view, price and a one field form first, then
+// every readout laid out in the open.  Used when a product has a "reserve" block.
+const reserveForm = (p, id) => `<form class="reserve-form" name="reservation" method="POST" action="/shop/reserved/" data-netlify="true" netlify-honeypot="company" data-reserve>
+  <input type="hidden" name="form-name" value="reservation">
+  <input type="hidden" name="subject" value="Reservation: ${esc(p.name)} (%{submissionId})">
+  <input type="hidden" name="product" value="${esc(p.name)}">
+  <input type="hidden" name="price-shown" value="${esc(p.price)}">
+  <input type="hidden" name="placement" value="${esc(id)}">
+  <input type="hidden" name="look-viewed" value="original" data-look-field>
+  <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <label class="sr" for="${id}-email">Email</label>
+  <div class="reserve-row"><input id="${id}-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required><button class="btn btn-solid" type="submit">${esc(p.reserve.button)}</button></div>
+</form>`;
+const reservePage = (p, room) => {
+  const r = p.reserve, d = p.display, [x, y, w, h] = d.crop, cat = catOf(p);
+  const pic = (g, sizes, eager) => `<img src="${g.small}" srcset="${g.small} ${g === p.front ? 820 : 1000}w, ${g.image} ${g.width}w" sizes="${sizes}" width="${g.width}" height="${g.height}" alt="${esc(g.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  return `<section class="room room-first buy" style="--room: ${esc(room)}" aria-labelledby="product-name" data-buy>
+  <div class="buy-art">
+    <div class="buy-photo">${pic(p.front, "(min-width: 860px) 46vw, 80vw", true)}
+      <img class="buy-screen" src="${d.path}orig-time.webp" alt="" data-screen data-path="${d.path}" style="left: ${x}%; top: ${y}%; width: ${w}%; height: ${h}%">
+    </div>
+    <fieldset class="buy-look"><legend class="sr">Display look</legend><div class="segments"><label class="segment"><input type="radio" name="look" value="orig" checked><span>Original</span></label><label class="segment"><input type="radio" name="look" value="modern"><span>Modern</span></label></div></fieldset>
   </div>
-</section>`;
+  <div class="buy-text">
+    <p class="product-code"><a href="/shop/${cat.slug}/">${esc(cat.title.toUpperCase())}</a>${badge(p, "badge-inline")}</p>
+    <h1 class="buy-name" id="product-name">${esc(p.name)}</h1>
+    <p class="buy-price">${esc(p.price)}</p>
+    <p class="buy-blurb">${esc(p.lede)}</p>
+    ${reserveForm(p, "top")}
+    <ul class="buy-reassure">${r.reassure.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+  </div>
+</section>
+
+<section class="paper why" aria-labelledby="why">
+  <h2 class="serif-lead" id="why">${esc(r.why.title)}</h2>
+  <ul>${r.why.items.map((i) => `<li><h3>${esc(i.title)}</h3><p>${esc(i.body)}</p></li>`).join("")}</ul>
+</section>
+
+<section class="readouts" style="--room: ${esc(room)}" aria-labelledby="readouts">
+  <div class="readouts-head"><h2 class="serif-xl" id="readouts">${esc(r.screensTitle)}</h2><p class="body-lg muted">${esc(r.screensLead)}</p></div>
+  <ul>${d.functions.map((f) => `<li>
+    <img src="${d.path}orig-${f.key}.webp" width="795" height="265" alt="The clock showing ${esc(f.name.toLowerCase())}" loading="lazy" decoding="async">
+    <h3>${esc(f.name)}${f.new ? '<span class="fn-new">New</span>' : ""}</h3><p>${esc(f.body)}</p></li>`).join("")}</ul>
+</section>
+
+<section class="looks" aria-labelledby="looks">
+  <figure>${pic(p.pair, "90vw")}</figure>
+  <div class="looks-text"><h2 class="serif-xl" id="looks">${esc(r.looks.title)}</h2><p class="body-lg muted">${esc(r.looks.body)}</p></div>
+</section>
+
+<section class="shots" aria-label="${esc(p.name)} photos">${p.gallery.map((g, i) => `<figure>${pic(g, i < 2 ? "(min-width: 860px) 45vw, 92vw" : "(min-width: 860px) 30vw, 92vw")}</figure>`).join("")}</section>
+
+<section class="paper concept-story" aria-labelledby="details">
+  <h2 class="label" id="details">THE DETAILS</h2>
+  <dl class="specs specs-first">${p.specs.map((s) => `<div><dt>${esc(s.label.toUpperCase())}</dt><dd>${esc(s.value)}</dd></div>`).join("")}</dl>
+  <div class="faq-list buy-faq">${r.faq.map((q) => `<div><h3>${esc(q.q)}</h3><p>${esc(q.a)}</p></div>`).join("")}</div>
+  ${p.specsNote ? `<p class="concept-note buy-note">${esc(p.specsNote)}</p>` : ""}
+</section>
+
+<section class="ask buy-last" aria-labelledby="ask">
+  <h2 class="serif-xl" id="ask">Put one in your dash.</h2>
+  <div><p class="buy-price">${esc(p.price)}</p>${reserveForm(p, "bottom")}<ul class="buy-reassure">${r.reassure.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p class="form-fine">We email you about the ${esc(p.name)} only.  <a href="/privacy/">Privacy</a></p></div>
+</section>
+<div class="buy-bar" data-bar hidden><span class="buy-bar-name">${esc(p.name)}</span><span class="buy-bar-price">${esc(p.price)}</span><a class="btn btn-solid" href="#product-name" data-jump>${esc(p.reserve.button)}</a></div>`;
 };
 
 // Center color and lip choices, shown in the product hero beside the live preview.
@@ -784,7 +825,7 @@ if (site.shop.enabled) {
       path: "/shop/restoration/",
       room: shopRoom,
       active: "restoration",
-      image: parts[0].heroImage ? parts[0].heroImage.image : undefined,
+      image: parts[0].pair ? parts[0].pair.image : undefined,
       body: `<section class="room room-first page-hero" style="--room: ${shopRoom}">
   <h1 class="room-name room-name-long">Restoration</h1>
   <p class="room-lede">${esc(r.intro || "")}</p>
@@ -852,6 +893,19 @@ ${(() => {
     // "seenImage" is the car wearing this wheel.  Without one, the concept's first gallery photo is used, unless "seenOnImage" is false.
     const seenImg = concept ? p.seenImage || (p.seenOnImage !== false ? (concept.gallery && concept.gallery[0]) || concept.profile : null) : null;
     const pRoom = p.room || shopRoom;
+    if (p.reserve) {
+      write(`shop/${p.category}/${p.slug}/index.html`, page({
+        title: `${p.name} for the BMW E30, ${p.price} | ${site.name}`,
+        description: p.lede,
+        path: productHref(p),
+        room: pRoom,
+        active: p.category,
+        image: p.pair.image,
+        scripts: ["/assets/reserve.js"],
+        body: reservePage(p, pRoom),
+      }));
+      continue;
+    }
     const cta = p.availability === "interest"
       ? `<a class="btn btn-solid" href="#interest">${p.category === "wheels" ? "Inquire" : "Notify me"}</a>`
       : `<a class="btn btn-solid" href="${esc(p.buyUrl)}">${p.availability === "preorder" ? "Pre-order" : "Buy"}${p.price ? `, ${esc(p.price)}` : ""}</a>`;
@@ -862,11 +916,11 @@ ${(() => {
       room: pRoom,
       active: p.category === "wheels" ? "wheels" : p.category,
       image: p.image ? p.image.image : "/assets/img/og.jpg",
-      scripts: p.configurator ? ["/assets/configurator.js"] : p.display ? ["/assets/display.js"] : [],
+      scripts: p.configurator ? ["/assets/configurator.js"] : [],
       body: `<section class="room room-first product-hero" style="--room: ${esc(pRoom)}" aria-labelledby="product-name"${p.configurator ? ` data-config data-polish="wr-${p.slug}-polish"` : ""}>
   <p class="crumbs label">${p.category === "wheels" ? `<a href="/shop/wheels/">WHEELS</a>` : `<a href="/shop/${k.slug}/">${esc(k.title.toUpperCase())}</a>`}</p>
   <div class="product-hero-grid">
-    <div class="product-hero-art${p.heroImage ? " product-hero-photo" : ""}">${p.configurator && p.configurator.renders ? wheelPhoto(p) : wheelArt(p.heroImage ? { ...p, image: p.heroImage } : p, { eager: true, big: true })}</div>
+    <div class="product-hero-art">${p.configurator && p.configurator.renders ? wheelPhoto(p) : wheelArt(p, { eager: true, big: true })}</div>
     <div class="product-hero-text">
       <p class="product-code">${esc((p.code || two(p.number)).toUpperCase())}${badge(p, "badge-inline")}</p>
       <h1 class="product-title${p.name.length > 8 ? " product-title-long" : ""}" id="product-name">${esc(p.name)}</h1>
@@ -879,7 +933,6 @@ ${(() => {
     </div>
   </div>
 </section>
-${displaySection(p)}
 <section class="paper concept-story" aria-labelledby="about">
   <h2 class="label" id="about">THE ${esc(k.single ? k.single.toUpperCase() : "PIECE")}</h2>
   <div class="story-body">
@@ -938,6 +991,32 @@ ${(() => {
 })()}`,
     }));
   }
+
+  // After a reservation: say it worked, then three optional taps that tell us who wants one.
+  if (products.some((p) => p.reserve)) write("shop/reserved/index.html", page({
+    title: `You have one reserved | ${site.name}`,
+    description: "Your reservation is in.",
+    path: "/shop/reserved/",
+    room: shopRoom,
+    noindex: true,
+    scripts: ["/assets/reserve.js"],
+    body: `<section class="ask ask-page">
+  <div>
+    <h1 class="serif-xl">One is yours.</h1>
+    <p class="body-lg muted">Your reservation is in.  We will email you the ship date first, and you pay when yours is ready.</p>
+    <p class="body-lg muted">Have ten seconds?  Your answers decide how many we build.</p>
+  </div>
+  <form class="inquiry" name="reservation-details" method="POST" action="/shop/thanks/" data-netlify="true" netlify-honeypot="company">
+    <input type="hidden" name="form-name" value="reservation-details">
+    <input type="hidden" name="email" value="" data-reserved-email>
+    <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset class="field-wide checks"><legend>Your clock today</legend>${["Works fine", "Faded or dim", "Dead", "Missing"].map((t) => `<label class="check"><input type="radio" name="clock-today" value="${t}"> ${t}</label>`).join("")}</fieldset>
+    <fieldset class="field-wide checks"><legend>How many would you like?</legend>${["1", "2", "3 or more"].map((t, i) => `<label class="check"><input type="radio" name="quantity" value="${t}"${i ? "" : " checked"}> ${t}</label>`).join("")}</fieldset>
+    <div class="field field-wide"><label for="rd-car">Your E30</label><input id="rd-car" name="car" type="text" placeholder="1989 325i"></div>
+    <p class="field-wide"><button class="btn btn-solid" type="submit">Send</button></p>
+  </form>
+</section>`,
+  }));
 
   write("shop/thanks/index.html", page({
     title: `You are on the list | ${site.name}`,

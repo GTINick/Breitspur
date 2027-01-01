@@ -240,7 +240,7 @@
     }
   },
   "privacy": {
-    "updated": "October 31, 2026",
+    "updated": "January 1, 2027",
     "intro": "Breitspur is a small, independent studio.  We collect as little as we can, we never sell it, and you can ask us to delete it at any time.",
     "sections": [
       {
@@ -248,6 +248,7 @@
         "body": [
           "Inquiries: if you send the inquiry form, we keep your name, email address, your car and your message.  Netlify, our web host, receives and stores the form for us.",
           "Shop inquiries: if you inquire about a product or sign up for shop updates, we keep your name, email address, your car and the answers you chose, such as size, finish and budget.  Netlify stores these for us too.",
+          "Reservations: if you reserve a product, we keep your email address, the price and display look you were viewing, and any follow up answers you choose to give.  No payment details are collected.  Netlify stores these for us too.",
           "Server logs: like any web host, Netlify records basic request data such as IP address, browser type and the pages requested.  We use it only to keep the site running and secure.",
           "We do not run analytics, ad trackers or user accounts, and we set no cookies of our own."
         ]
@@ -286,8 +287,8 @@
     "oneLiner": "Forged wheels, designed with the cars they debut on and made to order for yours.",
     "restoration": {
       "title": "The details, restored.",
-      "body": "The E30 Clock opens our restoration parts: the factory face you remember, with battery voltage, a timing belt countdown and a modern display waiting behind the buttons.",
-      "cta": "See the clock"
+      "body": "The E30 Clock: the factory face you remember, now with battery voltage, a timing belt countdown and a modern look whenever you want it.",
+      "cta": "Reserve yours"
     }
   },
   "story": [
