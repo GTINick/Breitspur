@@ -69,6 +69,13 @@
         "body": "Each wheel debuts on a car in the collection, then is made to order in the size your car needs."
       },
       {
+        "slug": "restoration",
+        "title": "Restoration",
+        "single": "part",
+        "status": "live",
+        "body": "Factory parts for classic German cars, redrawn and made new, with one or two things the originals never got to do."
+      },
+      {
         "slug": "carbon",
         "title": "Carbon parts",
         "single": "part",
@@ -209,7 +216,28 @@
         }
       ]
     },
-    "apparelIntro": "Studio pieces, made in small runs with the same attention to detail as our cars."
+    "apparelIntro": "Studio pieces, made in small runs with the same attention to detail as our cars.",
+    "restorationPage": {
+      "intro": "The small parts you touch every drive, made new.  Each one keeps the factory look and the factory fit, then gives you a little more than the original did.",
+      "label": "HOW WE RESTORE",
+      "lead": "Original at first glance.  Better every time you use it.",
+      "principles": [
+        {
+          "label": "The look",
+          "value": "Drawn from the factory part, down to the texture"
+        },
+        {
+          "label": "The fit",
+          "value": "Designed for the original opening and the original plug"
+        },
+        {
+          "label": "The extra",
+          "value": "Useful new functions, tucked behind the original controls"
+        }
+      ],
+      "requestTitle": "What is your car missing?",
+      "requestBody": "Tell us the part that is cracked, faded or impossible to find.  The most requested parts go on the bench first."
+    }
   },
   "privacy": {
     "updated": "October 31, 2026",
@@ -255,7 +283,12 @@
       "title": "Hear first.",
       "body": "Wheels open soon and new concepts are on the way.  Leave your email and your car, and you hear first."
     },
-    "oneLiner": "Forged wheels, designed with the cars they debut on and made to order for yours."
+    "oneLiner": "Forged wheels, designed with the cars they debut on and made to order for yours.",
+    "restoration": {
+      "title": "The details, restored.",
+      "body": "The E30 Clock opens our restoration parts: the factory face you remember, with battery voltage, a timing belt countdown and a modern display waiting behind the buttons.",
+      "cta": "See the clock"
+    }
   },
   "story": [
     "I was ten when I started counting down the days until I could drive.  My mother's father owned a body shop and spent his days bringing exotic cars back to life.  My father's father was an engineer who took everything apart to see how it worked.  My dad and I talked about cars constantly.",

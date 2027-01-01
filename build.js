@@ -102,7 +102,7 @@ for (const p of products) {
         }
     }
   }
-  for (const g of [p.image, ...(p.gallery || [])].filter(Boolean)) {
+  for (const g of [p.image, p.heroImage, p.display && p.display.base, ...(p.gallery || [])].filter(Boolean)) {
     if (!g.alt) errors.push(`${p._file}: every image needs alt text`);
     if (!fs.existsSync(path.join(ROOT, g.image))) errors.push(`${p._file}: missing file ${g.image}`);
   }
@@ -130,6 +130,7 @@ const url = (p) => site.domain.replace(/\/$/, "") + p;
 // ---------- layout ----------
 const nav = [
   ...(site.shop.enabled ? [["/shop/wheels/", "Wheels", "wheels"]] : []),
+  ...(site.shop.enabled && products.some((p) => p.category === "restoration") ? [["/shop/restoration/", "Restoration", "restoration"]] : []),
   ["/concepts/", "Concepts", "concepts"],
   ...(site.shop.enabled && products.some((p) => p.category === "apparel") ? [["/shop/apparel/", "Apparel", "apparel"]] : []),
   ["/studio/", "Studio", "studio"],
@@ -301,6 +302,26 @@ const productCard = (p) => `<article class="product-card">
   </a>
 </article>`;
 
+// A restoration part, given the full width: one large photo, then the pitch.
+const partFeature = (p, { title = p.name, body = p.lede, cta = `See the ${p.name}`, id = `part-${p.slug}` } = {}) => `<section class="part-feature" aria-labelledby="${id}">
+  <a class="part-photo" href="${productHref(p)}" tabindex="-1" aria-hidden="true"><img src="${(p.gallery[0] || p.heroImage).small}" srcset="${(p.gallery[0] || p.heroImage).small} 1000w, ${(p.gallery[0] || p.heroImage).image} ${(p.gallery[0] || p.heroImage).width}w" sizes="90vw" width="${(p.gallery[0] || p.heroImage).width}" height="${(p.gallery[0] || p.heroImage).height}" alt="" loading="lazy" decoding="async"></a>
+  <div class="part-text">
+    <div><p class="product-code">${esc(p.code)}${badge(p, "badge-inline")}</p><h2 class="serif-xl" id="${id}">${esc(title)}</h2></div>
+    <div><p class="body-lg muted">${esc(body)}</p><p class="ask-links"><a class="btn btn-light" href="${productHref(p)}">${esc(cta)}</a>${p.price ? `<span class="product-price">${esc(p.price)}</span>` : ""}</p></div>
+  </div>
+</section>`;
+
+const partRequestForm = () => `<form class="inquiry" name="part-request" method="POST" action="/shop/thanks/" data-netlify="true" netlify-honeypot="company">
+  <input type="hidden" name="form-name" value="part-request">
+  <input type="hidden" name="subject" value="Part request (%{submissionId})">
+  <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <div class="field"><label for="pr-email">Email</label><input id="pr-email" name="email" type="email" autocomplete="email" required></div>
+  <div class="field"><label for="pr-car">Your car</label><input id="pr-car" name="car" type="text" placeholder="Year, make, model" required></div>
+  <div class="field field-wide"><label for="pr-part">The part</label><textarea id="pr-part" name="part" rows="3" placeholder="What it is, and what is wrong with the one you have" required></textarea></div>
+  <p class="field-wide"><button class="btn btn-solid" type="submit">Request the part</button></p>
+  <p class="form-fine field-wide">We will only email you about this part.  Unsubscribe any time.  <a href="/privacy/">Privacy</a></p>
+</form>`;
+
 // Fills the last slot of a product row, so two wheels in a three column grid do not leave a hole.
 const nextCard = (href, linkText) => `<article class="product-card product-next">
   <a href="${href}" class="product-link">
@@ -366,6 +387,31 @@ const wheelGallery = (p, room) => `<section class="wheel-gallery" style="--room:
     ${p.configurator.renders.views.slice(1).map((v) => `<figure>${renderImg(p, v, "(min-width: 860px) 46vw, 92vw", { cls: "wheel-angle" })}</figure>`).join("\n    ")}
   </div>
 </section>`;
+
+// A product with a screen: the front view, with the display swapped for whichever function is picked.
+// Each screen is its own crop of the same render, so it lands exactly in place.  assets/display.js does the swapping.
+const displaySection = (p) => {
+  const d = p.display;
+  if (!d) return "";
+  const [x, y, w, h] = d.crop;
+  const src = (look, key) => `${d.path}${look}-${key}.webp`;
+  return `<section class="display" data-display data-path="${esc(d.path)}" style="--room: ${esc(p.room)}" aria-labelledby="display">
+  <div class="display-stage"><div class="display-art">
+    <img src="${d.base.small}" srcset="${d.base.small} 1000w, ${d.base.image} ${d.base.width}w" sizes="(min-width: 860px) 46vw, 92vw" width="${d.base.width}" height="${d.base.height}" alt="${esc(d.base.alt)}" loading="lazy" decoding="async">
+    <img class="display-screen" src="${src("orig", "time")}" alt="" data-screen style="left: ${x}%; top: ${y}%; width: ${w}%; height: ${h}%">
+  </div></div>
+  <div class="display-text">
+    <h2 class="label" id="display">${esc(d.label)}</h2>
+    <p class="display-lead">${esc(d.lead)}</p>
+    <fieldset class="display-look"><legend class="sr">Display style</legend>
+      <div class="segments"><label class="segment"><input type="radio" name="look" value="orig" checked><span>Original</span></label><label class="segment"><input type="radio" name="look" value="modern"><span>Modern</span></label></div>
+      <div class="swatches display-colors" data-colors hidden>${d.colors.map((c, i) => `<label class="swatch" title="${esc(c.name)}"><input type="radio" name="screen-color" value="${esc(c.key)}"${i ? "" : " checked"}><span style="--swatch: ${esc(c.hex)}"></span><span class="sr">${esc(c.name)}</span></label>`).join("")}</div>
+    </fieldset>
+    <ul class="display-list">${d.functions.map((f, i) => `<li><button type="button" data-fn="${esc(f.key)}" aria-pressed="${i ? "false" : "true"}"><span class="fn-name">${esc(f.name)}${f.new ? '<span class="fn-new">New</span>' : ""}</span><span class="fn-press">${esc(f.press)}</span><span class="fn-body">${esc(f.body)}</span></button></li>`).join("")}</ul>
+    <p class="sr" aria-live="polite" data-say></p>
+  </div>
+</section>`;
+};
 
 // Center color and lip choices, shown in the product hero beside the live preview.
 const cfgControls = (p) => {
@@ -471,6 +517,11 @@ ${(() => {
   </div>
   ${productRow(wheels.slice(0, 3), "#signup", "More wheels are in development.  Leave your car and hear first.")}
 </section>`;
+})()}
+
+${(() => {
+  const part = products.find((p) => p.category === "restoration"), h = site.home.restoration;
+  return part && h ? partFeature(part, { ...h, id: "home-restoration" }) : "";
 })()}
 
 <section class="paper manifesto" aria-labelledby="mission">
@@ -723,6 +774,37 @@ if (site.shop.enabled) {
     }));
   }
 
+  // Restoration: factory parts made new, and a way to ask for the next one.
+  {
+    const parts = products.filter((p) => p.category === "restoration");
+    const r = site.shop.restorationPage || {};
+    if (parts.length) write("shop/restoration/index.html", page({
+      title: `Restoration parts | ${site.name}`,
+      description: r.intro || "",
+      path: "/shop/restoration/",
+      room: shopRoom,
+      active: "restoration",
+      image: parts[0].heroImage ? parts[0].heroImage.image : undefined,
+      body: `<section class="room room-first page-hero" style="--room: ${shopRoom}">
+  <h1 class="room-name room-name-long">Restoration</h1>
+  <p class="room-lede">${esc(r.intro || "")}</p>
+</section>
+${parts.map((p) => partFeature(p)).join("\n")}
+<section class="paper concept-story" aria-labelledby="how">
+  <h2 class="label" id="how">${esc(r.label || "")}</h2>
+  <div class="story-body"><p class="serif-lead">${esc(r.lead || "")}</p></div>
+  <dl class="specs">${(r.principles || []).map((s) => `<div><dt>${esc(s.label.toUpperCase())}</dt><dd>${esc(s.value)}</dd></div>`).join("")}</dl>
+</section>
+<section class="ask" aria-labelledby="ask">
+  <div>
+    <h2 class="serif-xl" id="ask">${esc(r.requestTitle || "")}</h2>
+    <p class="body-lg muted">${esc(r.requestBody || "")}</p>
+  </div>
+  ${partRequestForm()}
+</section>`,
+    }));
+  }
+
   // Wheels: the main product line, with a page of its own.
   {
     const wheels = products.filter((p) => p.category === "wheels");
@@ -780,11 +862,11 @@ ${(() => {
       room: pRoom,
       active: p.category === "wheels" ? "wheels" : p.category,
       image: p.image ? p.image.image : "/assets/img/og.jpg",
-      scripts: p.configurator ? ["/assets/configurator.js"] : [],
+      scripts: p.configurator ? ["/assets/configurator.js"] : p.display ? ["/assets/display.js"] : [],
       body: `<section class="room room-first product-hero" style="--room: ${esc(pRoom)}" aria-labelledby="product-name"${p.configurator ? ` data-config data-polish="wr-${p.slug}-polish"` : ""}>
   <p class="crumbs label">${p.category === "wheels" ? `<a href="/shop/wheels/">WHEELS</a>` : `<a href="/shop/${k.slug}/">${esc(k.title.toUpperCase())}</a>`}</p>
   <div class="product-hero-grid">
-    <div class="product-hero-art">${p.configurator && p.configurator.renders ? wheelPhoto(p) : wheelArt(p, { eager: true, big: true })}</div>
+    <div class="product-hero-art${p.heroImage ? " product-hero-photo" : ""}">${p.configurator && p.configurator.renders ? wheelPhoto(p) : wheelArt(p.heroImage ? { ...p, image: p.heroImage } : p, { eager: true, big: true })}</div>
     <div class="product-hero-text">
       <p class="product-code">${esc((p.code || two(p.number)).toUpperCase())}${badge(p, "badge-inline")}</p>
       <h1 class="product-title${p.name.length > 8 ? " product-title-long" : ""}" id="product-name">${esc(p.name)}</h1>
@@ -797,6 +879,7 @@ ${(() => {
     </div>
   </div>
 </section>
+${displaySection(p)}
 <section class="paper concept-story" aria-labelledby="about">
   <h2 class="label" id="about">THE ${esc(k.single ? k.single.toUpperCase() : "PIECE")}</h2>
   <div class="story-body">
@@ -840,7 +923,7 @@ ${p.category === "wheels" ? faqSection() : ""}
 ${p.availability === "interest" ? `<section class="ask" id="interest" aria-labelledby="ask">
   <div>
     <h2 class="serif-xl" id="ask">${p.category === "wheels" ? "Start your set." : "Hear first."}</h2>
-    <p class="body-lg muted">${p.category === "wheels" ? `${esc(p.name)} opens for orders soon.  Tell us your car and the size you have in mind, and we work out the fitment together and send a price for your exact set.` : `The first run of the ${esc(p.name)} is coming.  Leave your size and you are first in line when it lands.`}</p>
+    <p class="body-lg muted">${p.category === "wheels" ? `${esc(p.name)} opens for orders soon.  Tell us your car and the size you have in mind, and we work out the fitment together and send a price for your exact set.` : p.category === "apparel" ? `The first run of the ${esc(p.name)} is coming.  Leave your size and you are first in line when it lands.` : `The first run of the ${esc(p.name)} is small.  Leave your email and you hear first when it opens.`}</p>
   </div>
   ${interestForm(p)}
 </section>` : ""}
@@ -914,7 +997,7 @@ for (const file of walk(OUT).filter((f) => f.endsWith(".html"))) {
 }
 
 // SEO files
-const pages = ["/", "/concepts/", ...live.map((c) => `/concepts/${c.slug}/`), "/studio/", "/commission/", "/privacy/", ...(site.shop.enabled ? ["/shop/wheels/", ...(products.some((p) => p.category === "apparel") ? ["/shop/apparel/"] : []), ...products.map(productHref)] : [])];
+const pages = ["/", "/concepts/", ...live.map((c) => `/concepts/${c.slug}/`), "/studio/", "/commission/", "/privacy/", ...(site.shop.enabled ? ["/shop/wheels/", ...(products.some((p) => p.category === "apparel") ? ["/shop/apparel/"] : []), ...(products.some((p) => p.category === "restoration") ? ["/shop/restoration/"] : []), ...products.map(productHref)] : [])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `  <url><loc>${url(p)}</loc></url>`).join("\n")}
