@@ -629,7 +629,7 @@ h1, h2, h3, .serif-lead { text-wrap: balance; }
   .masthead ul { gap: 4px 20px; }
 }
 
-/* Restoration parts */
+/* Parts */
 .room-name-long { font-size: clamp(56px, 12.6vw, 196px); }
 .part-feature { padding: 0 var(--gutter) 112px; }
 .home-shop + .part-feature { padding-top: 112px; border-top: 1px solid var(--rule-dark); }

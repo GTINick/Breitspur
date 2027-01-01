@@ -69,8 +69,8 @@
         "body": "Each wheel debuts on a car in the collection, then is made to order in the size your car needs."
       },
       {
-        "slug": "restoration",
-        "title": "Restoration",
+        "slug": "parts",
+        "title": "Parts",
         "single": "part",
         "status": "live",
         "body": "Factory parts for classic German cars, redrawn and made new, with one or two things the originals never got to do."
@@ -217,9 +217,9 @@
       ]
     },
     "apparelIntro": "Studio pieces, made in small runs with the same attention to detail as our cars.",
-    "restorationPage": {
+    "partsPage": {
       "intro": "The small parts you touch every drive, made new.  Each one keeps the factory look and the factory fit, then gives you a little more than the original did.",
-      "label": "HOW WE RESTORE",
+      "label": "HOW WE MAKE THEM",
       "lead": "Original at first glance.  Better every time you use it.",
       "principles": [
         {
@@ -285,8 +285,8 @@
       "body": "Wheels open soon and new concepts are on the way.  Leave your email and your car, and you hear first."
     },
     "oneLiner": "Forged wheels, designed with the cars they debut on and made to order for yours.",
-    "restoration": {
-      "title": "The details, restored.",
+    "parts": {
+      "title": "A better clock for your E30.",
       "body": "Our new E30 Clock does everything the factory clock did, then adds battery voltage, a timing belt reminder and a modern display you can switch to whenever you like.",
       "cta": "Reserve yours"
     }

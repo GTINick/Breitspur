@@ -130,7 +130,7 @@ const url = (p) => site.domain.replace(/\/$/, "") + p;
 // ---------- layout ----------
 const nav = [
   ...(site.shop.enabled ? [["/shop/wheels/", "Wheels", "wheels"]] : []),
-  ...(site.shop.enabled && products.some((p) => p.category === "restoration") ? [["/shop/restoration/", "Restoration", "restoration"]] : []),
+  ...(site.shop.enabled && products.some((p) => p.category === "parts") ? [["/shop/parts/", "Parts", "parts"]] : []),
   ["/concepts/", "Concepts", "concepts"],
   ...(site.shop.enabled && products.some((p) => p.category === "apparel") ? [["/shop/apparel/", "Apparel", "apparel"]] : []),
   ["/studio/", "Studio", "studio"],
@@ -302,7 +302,7 @@ const productCard = (p) => `<article class="product-card">
   </a>
 </article>`;
 
-// A restoration part, given the full width: one large photo, then the pitch.
+// A part, given the full width: one large photo, then the pitch.
 const partFeature = (p, { title = p.name, body = p.lede, cta = `Reserve yours`, id = `part-${p.slug}` } = {}) => `<section class="part-feature" aria-labelledby="${id}">
   <a class="part-photo" href="${productHref(p)}" tabindex="-1" aria-hidden="true"><img src="${(p.pair || p.gallery[0]).small}" srcset="${(p.pair || p.gallery[0]).small} 1000w, ${(p.pair || p.gallery[0]).image} ${(p.pair || p.gallery[0]).width}w" sizes="90vw" width="${(p.pair || p.gallery[0]).width}" height="${(p.pair || p.gallery[0]).height}" alt="" loading="lazy" decoding="async"></a>
   <div class="part-text">
@@ -565,8 +565,8 @@ ${(() => {
 })()}
 
 ${(() => {
-  const part = products.find((p) => p.category === "restoration"), h = site.home.restoration;
-  return part && h ? partFeature(part, { ...h, id: "home-restoration" }) : "";
+  const part = products.find((p) => p.category === "parts"), h = site.home.parts;
+  return part && h ? partFeature(part, { ...h, id: "home-parts" }) : "";
 })()}
 
 <section class="paper manifesto" aria-labelledby="mission">
@@ -819,19 +819,19 @@ if (site.shop.enabled) {
     }));
   }
 
-  // Restoration: factory parts made new, and a way to ask for the next one.
+  // Parts: factory parts made new, and a way to ask for the next one.
   {
-    const parts = products.filter((p) => p.category === "restoration");
-    const r = site.shop.restorationPage || {};
-    if (parts.length) write("shop/restoration/index.html", page({
-      title: `Restoration parts | ${site.name}`,
+    const parts = products.filter((p) => p.category === "parts");
+    const r = site.shop.partsPage || {};
+    if (parts.length) write("shop/parts/index.html", page({
+      title: `Parts | ${site.name}`,
       description: r.intro || "",
-      path: "/shop/restoration/",
+      path: "/shop/parts/",
       room: shopRoom,
-      active: "restoration",
+      active: "parts",
       image: parts[0].pair ? parts[0].pair.image : undefined,
       body: `<section class="room room-first page-hero" style="--room: ${shopRoom}">
-  <h1 class="room-name room-name-long">Restoration</h1>
+  <h1 class="room-name">Parts</h1>
   <p class="room-lede">${esc(r.intro || "")}</p>
 </section>
 ${parts.map((p) => partFeature(p)).join("\n")}
@@ -1081,7 +1081,7 @@ for (const file of walk(OUT).filter((f) => f.endsWith(".html"))) {
 }
 
 // SEO files
-const pages = ["/", "/concepts/", ...live.map((c) => `/concepts/${c.slug}/`), "/studio/", "/commission/", "/privacy/", ...(site.shop.enabled ? ["/shop/wheels/", ...(products.some((p) => p.category === "apparel") ? ["/shop/apparel/"] : []), ...(products.some((p) => p.category === "restoration") ? ["/shop/restoration/"] : []), ...products.map(productHref)] : [])];
+const pages = ["/", "/concepts/", ...live.map((c) => `/concepts/${c.slug}/`), "/studio/", "/commission/", "/privacy/", ...(site.shop.enabled ? ["/shop/wheels/", ...(products.some((p) => p.category === "apparel") ? ["/shop/apparel/"] : []), ...(products.some((p) => p.category === "parts") ? ["/shop/parts/"] : []), ...products.map(productHref)] : [])];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map((p) => `  <url><loc>${url(p)}</loc></url>`).join("\n")}

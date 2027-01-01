@@ -17,3 +17,9 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The Parts section used to be called Restoration.
+[[redirects]]
+  from = "/shop/restoration/*"
+  to = "/shop/parts/:splat"
+  status = 301
