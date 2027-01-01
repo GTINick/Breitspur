@@ -9,11 +9,11 @@
 
   var screen = document.querySelector("[data-screen]");
   if (!screen) return;
-  var path = screen.getAttribute("data-path");
-  new Image().src = path + "modern-time.webp";
+  // Full links come from the page, where the build adds a version, so a new render is never hidden by the cache.
+  new Image().src = screen.getAttribute("data-modern");
   document.querySelectorAll('input[name="look"]').forEach(function (r) {
     r.addEventListener("change", function () {
-      screen.src = path + r.value + "-time.webp";
+      screen.src = screen.getAttribute("data-" + r.value);
       document.querySelectorAll("[data-look-field]").forEach(function (f) { f.value = r.value === "orig" ? "original" : "modern"; });
     });
   });

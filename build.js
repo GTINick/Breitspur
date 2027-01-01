@@ -407,7 +407,7 @@ const reservePage = (p, room) => {
   return `<section class="room room-first buy" style="--room: ${esc(room)}" aria-labelledby="product-name" data-buy>
   <div class="buy-art">
     <div class="buy-photo">${pic(p.front, "(min-width: 860px) 46vw, 80vw", true)}
-      <img class="buy-screen" src="${d.path}orig-time.webp" alt="" data-screen data-path="${d.path}" style="left: ${x}%; top: ${y}%; width: ${w}%; height: ${h}%">
+      <img class="buy-screen" src="${d.path}orig-time.webp" alt="" data-screen data-orig="${d.path}orig-time.webp" data-modern="${d.path}modern-time.webp" style="left: ${x}%; top: ${y}%; width: ${w}%; height: ${h}%">
     </div>
     <fieldset class="buy-look"><legend class="sr">Display look</legend><div class="segments"><label class="segment"><input type="radio" name="look" value="orig" checked><span>Original</span></label><label class="segment"><input type="radio" name="look" value="modern"><span>Modern</span></label></div></fieldset>
   </div>
