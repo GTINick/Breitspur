@@ -1,0 +1,217 @@
+{
+  "status": "live",
+  "number": 5,
+  "slug": "e30-clock",
+  "code": "R01",
+  "name": "E30 Clock",
+  "category": "restoration",
+  "room": "#2E2C29",
+  "tileRoom": "#6F675B",
+  "tagline": "The six button clock your dash was designed around, with a lot more to say.",
+  "lede": "Turn the key and it lights up in the original red segments.  Hold DATE and the same clock turns modern.  Behind the six factory buttons are your battery voltage, your timing belt countdown, a drive timer and more.",
+  "availability": "interest",
+  "price": "$179",
+  "buyUrl": "",
+  "image": {
+    "image": "/assets/img/products/e30-clock/tile.webp",
+    "small": "/assets/img/products/e30-clock/tile-1000.webp",
+    "width": 1120,
+    "height": 1400,
+    "alt": "The Breitspur E30 Clock from the front, showing 3.25 PM in red segments above its six buttons"
+  },
+  "heroImage": {
+    "image": "/assets/img/products/e30-clock/hero.webp",
+    "small": "/assets/img/products/e30-clock/hero-1000.webp",
+    "width": 1800,
+    "height": 1440,
+    "alt": "The Breitspur E30 Clock standing at an angle, its display reading 3.25 PM in the original red segments"
+  },
+  "gallery": [
+    {
+      "image": "/assets/img/products/e30-clock/pair.webp",
+      "small": "/assets/img/products/e30-clock/pair-1000.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Two E30 Clocks side by side, one showing the original red segment display and one showing the modern amber display",
+      "wide": true,
+      "note": "One clock, two displays.  Original on the left, modern on the right."
+    },
+    {
+      "image": "/assets/img/products/e30-clock/macro.webp",
+      "small": "/assets/img/products/e30-clock/macro-1000.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Close up of the red segment display, the textured faceplate and the buttons"
+    },
+    {
+      "image": "/assets/img/products/e30-clock/night.webp",
+      "small": "/assets/img/products/e30-clock/night-1000.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "The E30 Clock at night, with its button legends glowing red",
+      "note": "Headlights on.  The legends glow and the display settles to your night setting."
+    },
+    {
+      "image": "/assets/img/products/e30-clock/side.webp",
+      "small": "/assets/img/products/e30-clock/side-1000.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "The E30 Clock lying on its back, with the Breitspur crest and contact label on its side",
+      "note": "Real help, printed on every clock."
+    },
+    {
+      "image": "/assets/img/products/e30-clock/back.webp",
+      "small": "/assets/img/products/e30-clock/back-1000.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "The back of the E30 Clock, with the Breitspur crest, cooling slots and the twelve pin plug",
+      "note": "The crest on the back, and a socket for the factory plug."
+    }
+  ],
+  "display": {
+    "label": "THE DISPLAY",
+    "lead": "Looks like the one you remember.  Until you ask it for more.",
+    "body": "Every function works in both displays.  Pick one and see it on the clock.",
+    "path": "/assets/img/products/e30-clock/screens/",
+    "base": {
+      "image": "/assets/img/products/e30-clock/front.webp",
+      "small": "/assets/img/products/e30-clock/front-1000.webp",
+      "width": 1500,
+      "height": 1500,
+      "alt": "The E30 Clock from the front"
+    },
+    "crop": [
+      23.5,
+      23.5,
+      53,
+      17.7
+    ],
+    "functions": [
+      {
+        "key": "time",
+        "name": "Time",
+        "body": "In the original red segments, or modern with the date and temperature alongside.",
+        "press": "HOUR"
+      },
+      {
+        "key": "drive",
+        "name": "This drive",
+        "body": "How long since you turned the key.",
+        "press": "HOUR, twice",
+        "new": true
+      },
+      {
+        "key": "battery",
+        "name": "Battery",
+        "body": "Live voltage, and a warning if charging stops while you drive.",
+        "press": "TEMP, twice",
+        "new": true
+      },
+      {
+        "key": "belt",
+        "name": "Timing belt",
+        "body": "Set the date of your next belt and it counts down the months.",
+        "press": "DATE, three times",
+        "new": true
+      },
+      {
+        "key": "parked",
+        "name": "Days parked",
+        "body": "How long the car sat before today.",
+        "press": "DATE, twice",
+        "new": true
+      },
+      {
+        "key": "trip",
+        "name": "Trip timer",
+        "body": "Your own stopwatch.  Start, stop and reset it with one button.",
+        "press": "MEMO",
+        "new": true
+      },
+      {
+        "key": "temp",
+        "name": "Outside temperature",
+        "body": "Read from the factory sensor, in Fahrenheit or Celsius.",
+        "press": "TEMP"
+      },
+      {
+        "key": "ice",
+        "name": "Ice warning",
+        "body": "Flashes at 37 degrees Fahrenheit, as the road starts to matter.",
+        "press": "Automatic"
+      },
+      {
+        "key": "date",
+        "name": "Date",
+        "body": "Day and month, one press away.",
+        "press": "DATE"
+      }
+    ],
+    "colors": [
+      {
+        "key": "time",
+        "name": "Amber",
+        "hex": "#FF7A00"
+      },
+      {
+        "key": "col-a",
+        "name": "White",
+        "hex": "#F4F4EC"
+      },
+      {
+        "key": "col-b",
+        "name": "Red",
+        "hex": "#FF1E00"
+      },
+      {
+        "key": "col-c",
+        "name": "Green",
+        "hex": "#37FF7A"
+      }
+    ]
+  },
+  "story": [
+    "Your E30 deserves a clock that works as well as it looks.",
+    "Four decades of sun have been hard on the originals.  Displays fade, bulbs burn out, and a good used one is still a used one.  So we drew it again from the faceplate back: the same six buttons, the same legends, the same red glow at night.",
+    "Then we used everything the factory did not have in 1985.  A sharp new display that can look original or modern.  A sensor behind a tiny pinhole that adjusts the brightness for you.  And the numbers E30 owners actually care about, one press away."
+  ],
+  "specs": [
+    {
+      "label": "Fits",
+      "value": "BMW E30 with the six button clock"
+    },
+    {
+      "label": "Replaces",
+      "value": "62 13 1 377 803"
+    },
+    {
+      "label": "Installation",
+      "value": "Designed for the factory holder and 12 pin plug"
+    },
+    {
+      "label": "Display",
+      "value": "Original or modern, switchable any time"
+    },
+    {
+      "label": "Modern colors",
+      "value": "Amber, white, red, green"
+    },
+    {
+      "label": "Brightness",
+      "value": "Automatic, with separate day and night settings"
+    },
+    {
+      "label": "Housing",
+      "value": "Textured black, like the dash around it"
+    },
+    {
+      "label": "Hourly chime",
+      "value": "Two beeps before the hour, when you want it"
+    },
+    {
+      "label": "Price",
+      "value": "$179"
+    }
+  ],
+  "specsNote": "Studio renders.  Final specification confirmed when orders open.  Breitspur is an independent studio; BMW is a trademark of BMW AG, named here to show fitment."
+}
