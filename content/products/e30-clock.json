@@ -120,7 +120,7 @@
       {
         "key": "trip",
         "name": "Stopwatch",
-        "body": "Press MEMO to time your favorite road.",
+        "body": "Set MEMO to stopwatch and time your favorite road.",
         "press": "MEMO",
         "new": true
       },
@@ -128,7 +128,7 @@
         "key": "modern",
         "image": "modern-time.webp",
         "name": "Modern display",
-        "body": "Hold DATE to see the time, date and temperature together on a clean modern screen.",
+        "body": "Hold DATE to see the time, date and temperature together, in the same orange as the rest of your dash.",
         "press": "DATE, hold",
         "new": true
       }
@@ -153,8 +153,8 @@
       "value": "Original or modern, switchable any time"
     },
     {
-      "label": "Modern colors",
-      "value": "Amber, white, red, green"
+      "label": "Lighting",
+      "value": "Factory orange on both displays"
     },
     {
       "label": "Brightness",
@@ -166,7 +166,7 @@
     },
     {
       "label": "Hourly chime",
-      "value": "On MEMO, when you turn it on in setup"
+      "value": "Press MEMO to turn it on or off"
     },
     {
       "label": "Clock",
@@ -201,7 +201,7 @@
     },
     "looks": {
       "title": "Choose the look you like.",
-      "body": "The clock arrives with the original display.  If you prefer something modern, hold DATE and the screen changes, with your choice of amber, white, red or green.  Hold it again to go back to the original."
+      "body": "The clock arrives with the original display.  If you prefer something more modern, hold DATE and the layout changes while the orange glow stays the same.  Hold it again to go back to the original."
     },
     "faq": [
       {
@@ -210,7 +210,7 @@
       },
       {
         "q": "How do I see the new functions?",
-        "a": "Keep pressing the buttons you already know.  HOUR moves on to your drive time, DATE moves on to days parked and the timing belt, and TEMP moves on to battery voltage.  MEMO runs the stopwatch."
+        "a": "Keep pressing the buttons you already know.  HOUR moves on to your drive time, DATE moves on to days parked and the timing belt, and TEMP moves on to battery voltage.  MEMO is the hourly chime, and you can set it to run the stopwatch instead."
       },
       {
         "q": "Do I pay anything now?",
@@ -241,11 +241,11 @@
     ],
     "kept": {
       "title": "Everything your original clock did.",
-      "lead": "The buttons work the way you remember.  The hourly chime on MEMO is here too, ready to switch on in setup."
+      "lead": "The buttons work the way you remember.  Press MEMO and the hourly chime is there too, just like the original."
     },
     "added": {
       "title": "And what we added.",
-      "lead": "Each new function sits behind a button you already use.  Press it again to see more."
+      "lead": "The new functions live on the same buttons.  Press HOUR, DATE or TEMP again to see more."
     }
   },
   "front": {
@@ -267,6 +267,6 @@
     "small": "/assets/img/products/e30-clock/pair-1000.webp",
     "width": 1920,
     "height": 1080,
-    "alt": "Two E30 Clocks side by side, one showing the original orange segment display and one showing the modern amber display"
+    "alt": "Two E30 Clocks side by side, one showing the original segment display and one showing the modern display, both in orange"
   }
 }
